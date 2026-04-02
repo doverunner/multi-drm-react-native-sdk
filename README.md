@@ -15,7 +15,7 @@
 ## **Dependencies**
 
 - Multi DRM React Native SDK uses `DoveRunner Multi-DRM SDK` and `react-native-video`.
-  - To add `DoveRunner Multi-DRM Sdk` to your React-Native app, read the [Installation][2] instructions.
+  - To add `DoveRunner Multi-DRM Sdk` to your React-Native app.
   - To add `react-native-video` to your React-Native app, read the [React Native Video](#react-native-video) instructions.
 
 - `doverunner-react-native-sdk` and `react-native-video` must be added to `package.json`.
@@ -23,7 +23,7 @@
 
   ```json
   "dependencies": {
-    "doverunner-react-native-sdk": "^1.1.2",
+    "doverunner-react-native-sdk": "^1.2.0",
     "react-native-video": "git+https://github.com/doverunner/react-native-video.git"
   }
   ``` 
@@ -112,14 +112,14 @@
 ### How to Run React Native SDK Example
   - Run the following command to execute the example.
 
-    ```bsh
+    ```bash
     // move to the doverunner-react-native-sdk folder
     % cd doverunner-react-native-sdk
     % yarn install
     % yarn pack -o pallycon-react-native-sdk.tgz
 
-    // move to the example/advanced or example/basic folder
-    % cd example/advanced
+    // move to the examples/advanced or examples/basic folder
+    % cd examples/advanced
     % yarn install
 
     // if you want to run ios

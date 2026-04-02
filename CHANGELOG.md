@@ -5,7 +5,7 @@ Features:
 - Renamed from PallyConMultiDrmSDK to MultiDRMReactNativeSDK 1.2.0
   - Update react-native version.
   - Doverunner Multi-DRM iOS/Android SDK update.
-  - Update advenced, basic sample.
+  - Update advanced, basic sample.
 
 ## 1.1.2
 
