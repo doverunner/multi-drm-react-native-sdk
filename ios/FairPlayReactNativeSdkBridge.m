@@ -59,3 +59,31 @@ RCT_EXTERN_METHOD(updateSecureTime:resolver:(RCTPromiseResolveBlock)resolve
 
 
 @end
+
+// Identifies this React Native wrapper to the native SDK, which looks the class up at runtime.
+// The class and property names are part of that lookup and must not be renamed.
+// Kept in this file so it is always linked together with the module registration above.
+// DR_WRAPPER_VERSION is provided by the podspec from the version in package.json.
+#ifdef DR_WRAPPER_VERSION
+
+#define DR_STRINGIFY_(value) #value
+#define DR_STRINGIFY(value) DR_STRINGIFY_(value)
+
+@interface DoveRunnerWrapperInfo : NSObject
+@property (class, nonatomic, readonly) NSString *wrapperName;
+@property (class, nonatomic, readonly) NSString *wrapperVersion;
+@end
+
+@implementation DoveRunnerWrapperInfo
+
++ (NSString *)wrapperName {
+    return @"react-native-sdk";
+}
+
++ (NSString *)wrapperVersion {
+    return @"v" DR_STRINGIFY(DR_WRAPPER_VERSION);
+}
+
+@end
+
+#endif
