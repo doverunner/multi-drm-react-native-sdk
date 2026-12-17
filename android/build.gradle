@@ -1,3 +1,5 @@
+import groovy.json.JsonSlurper
+
 buildscript {
     ext.gradle_version = '8.5.2'
     ext.kotlin_version = '2.1.10'
@@ -28,6 +30,9 @@ apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-parcelize'
 
+def packageJson = new JsonSlurper().parse(new File(projectDir.parentFile, 'package.json'))
+def wrapperVersion = "v${packageJson.version}"
+
 android {
     compileSdkVersion compile_sdk_version
 
@@ -36,6 +41,7 @@ android {
         targetSdkVersion target_sdk_version
         versionCode 1
         versionName "1.0"
+        manifestPlaceholders["drWrapperVersion"] = wrapperVersion
     }
     lintOptions {
         abortOnError false
